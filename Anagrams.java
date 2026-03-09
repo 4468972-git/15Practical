@@ -24,6 +24,7 @@ public class Anagrams{
     HashMap<String, List<String>> D = new HashMap<>();
     String stripChars = "\\\",.;:_!—-?";
     try{
+      
       Scanner scanner = new Scanner(new File("joyce1922_ulysses.text"));
       while (scanner.hasNext()){
         String word = scanner.next();
@@ -33,9 +34,22 @@ public class Anagrams{
         char[] wordCharsArray = word.toCharArray();
         Arrays.sort(wordCharsArray);
         String key = new String(wordCharsArray);
+        If (!D.containsKey(key)){
+          List<String> list = new ArrayList<>();
+          list.add(word);
+          D.put(key, list);
+        }
+        else{
+          D.get(key).add(word);
+        }
+        for (String k : D.keySet()){
+          List<String> anagrams = D.get(k);
+          System.out.println(k + " " + anagrams);}
       }
+    }
       catch(FileIOException e){
         System.out.print(e.getMessege());
       }
+    }
   }
 }
