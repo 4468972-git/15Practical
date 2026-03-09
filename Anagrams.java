@@ -22,11 +22,18 @@ public class Anagrams{
     }
   public static void main(String[] args){
     HashMap<String, List<String>> D = new HashMap<>();
+    String stripChars = "\\\",.;:_!—-?";
     try{
-            Scanner scanner = new Scanner(new File("joyce1922_ulysses.text"));
-            while (scanner.hasNext()){
-                String word = scanner.next();
-            }
+      Scanner scanner = new Scanner(new File("joyce1922_ulysses.text"));
+      while (scanner.hasNext()){
+        String word = scanner.next();
+        word.toLowerCase();
+        If (word.isEmpty())
+          continue;
+        char[] wordCharsArray = word.toCharArray();
+        Arrays.sort(wordCharsArray);
+        String key = new String(wordCharsArray);
+      }
       catch(FileIOException e){
         System.out.print(e.getMessege());
       }
