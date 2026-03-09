@@ -5,15 +5,13 @@ import java.util.*;
 import java.io.*;
 
 public class Anagrams{
-  public static String Strip(String str, String junk){
+  public static String Strip(String s, String junk){
     int start = 0;
         int end = s.length();
-
         // Move 'start' forward if the character is in the "junk" list
         while (start < end && junk.indexOf(s.charAt(start)) != -1) {
             start++;
         }
-
         // Move 'end' backward if the character is in the "junk" list
         while (end > start && junk.indexOf(s.charAt(end - 1)) != -1) {
             end--;
@@ -29,12 +27,14 @@ public class Anagrams{
       while (scanner.hasNext()){
         String word = scanner.next();
         word.toLowerCase();
-        If (word.isEmpty())
+        if (word.isEmpty())
           continue;
+        
         char[] wordCharsArray = word.toCharArray();
         Arrays.sort(wordCharsArray);
         String key = new String(wordCharsArray);
-        If (!D.containsKey(key)){
+        
+        if (!D.containsKey(key)){
           List<String> list = new ArrayList<>();
           list.add(word);
           D.put(key, list);
@@ -46,10 +46,10 @@ public class Anagrams{
           List<String> anagrams = D.get(k);
           System.out.println(k + " " + anagrams);}
       }
+      scanner.close();
     }
-      catch(FileIOException e){
-        System.out.print(e.getMessege());
+      catch(FileNotFoundException e){
+        System.out.print(e.getMessage());
       }
     }
   }
-}
